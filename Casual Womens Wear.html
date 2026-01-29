@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fashion World</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+   * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    background: #f5f5f5;
+}
+
+/* Navbar */
+.navbar {
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 40px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+/* Logo */
+.logo {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* Menu */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #000;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links li a:hover {
+    color: #555;
+}
+
+/* Right section */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    font-size: 18px;
+}
+
+.nav-right i {
+    cursor: pointer;
+}
+.auth-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.auth-container {
+    background: #fff;
+    width: 420px;
+    padding: 40px 30px;
+    border-radius: 14px;
+    text-align: center;
+    position: relative;
+    font-family: Roboto, sans-serif;
+}
+
+.auth-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.auth-subtitle {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.auth-input-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f5f5f5;
+    padding: 14px;
+    border-radius: 12px;
+}
+
+.auth-input-group input {
+    border: none;
+    background: transparent;
+    outline: none;
+    flex: 1;
+}
+
+.auth-switch {
+    display: block;
+    text-align: right;
+    margin: 12px 0;
+    font-size: 14px;
+    color: #000;
+}
+
+.auth-terms {
+    font-size: 12px;
+    color: #666;
+    line-height: 1.5;
+}
+
+.auth-terms a {
+    color: #000;
+    text-decoration: underline;
+}
+
+.auth-btn {
+    margin-top: 25px;
+    padding: 14px 40px;
+    border: none;
+    background: #ff6f61;
+    color: #fff;
+    border-radius: 14px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Login Button */
+.login-btn {
+    background: #2f2f2f;
+    color: #fff;
+    border: none;
+    padding: 8px 22px;
+    border-radius: 12px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.login-btn:hover {
+    background: #000;
+}
+.login-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.login-box {
+    background: #fff;
+    width: 380px;
+    padding: 40px;
+    border-radius: 14px;
+    position: relative;
+    font-family: 'Roboto', sans-serif;
+}
+
+.login-box h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #999;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+/* Close */
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* Inputs */
+.input-box {
+    display: flex;
+    align-items: center;
+    background: #f5f5f5;
+    padding: 14px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+
+.input-box i {
+    margin-right: 12px;
+    color: #888;
+}
+
+.input-box input {
+    border: none;
+    background: transparent;
+    outline: none;
+    width: 100%;
+    font-size: 15px;
+}
+
+/* Login Button */
+.login-submit {
+    width: 100%;
+    background: #ff6f61;
+    border: none;
+    color: #fff;
+    padding: 14px;
+    border-radius: 14px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* Divider */
+.divider {
+    text-align: center;
+    margin: 25px 0;
+    position: relative;
+    color: #999;
+    font-size: 14px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    height: 1px;
+    width: 35%;
+    background: #ddd;
+    position: absolute;
+    top: 50%;
+}
+
+.divider::before { left: 0; }
+.divider::after { right: 0; }
+
+/* Social Buttons */
+.social {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #eee;
+    background: #fff;
+    margin-bottom: 12px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.social.google { color: #444; }
+.social.apple { color: #000; }
+
+/* Top Filter */
+.top-filter {
+    padding: 20px;
+    font-size: 15px;
+}
+
+.top-filter span {
+    cursor: pointer;
+}
+
+.top-filter .active {
+    color: red;
+    font-weight: 600;
+}
+.top-filter a{
+    text-decoration: none;
+    color: black;
+}
+/* Layout */
+.main-layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 30px;
+    width: 95%;
+    margin: auto;
+}
+
+/* Sidebar */
+.sidebar {
+    border-right: 1px solid #3b3939;
+    padding-right: 20px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar li {
+    padding: 8px;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.sidebar li.active {
+    background: #ddd;
+}
+.sidebar a{
+    text-decoration: none;
+    color: black;
+}
+.sizes button {
+    margin: 5px;
+    font-size: 1.5rem;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    background: white;
+}
+
+/* Products */
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+.card {
+    width: 300px;
+}
+
+/* Image Box */
+.img-box {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+/* Image */
+.img-box img {
+    width: 100%;
+    display: block;
+    transition: 0.3s ease;
+}
+
+/* Buy Now Button */
+.buy-btn {
+    position: absolute;
+    bottom: 20px;
+    left: 35%;
+    transform: translateX(-50%);
+    background: #ff6b6b;
+    color: #fff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+    opacity: 0;
+    transition: 0.3s ease;
+}
+
+/* Wishlist icon */
+.wishlist {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    color: red;
+    font-size: 2rem;
+    opacity: 0;
+    transition: 0.3s ease;
+}
+
+/* Hover Effect */
+.img-box:hover img {
+    filter: brightness(60%);
+}
+
+.img-box:hover .buy-btn,
+.img-box:hover .wishlist {
+    opacity: 1;
+}
+
+
+.card h5 {
+    margin: 8px 0 4px;
+    font-weight: bold;
+}
+
+.card p {
+    color: gray;
+    font-size: 13px;
+}
+.back-btn-container {
+    width: 100%;
+    text-align: center;
+    margin: 50px 0;
+}
+
+.back-btn {
+    padding: 10px 28px;
+    background-color: #ff6b5c;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.back-btn:hover {
+    background-color: #e85a4f;
+}
+
+
+.footer {
+    background: #2f2f2f;
+    color: #ccc;
+    padding: 70px 60px;
+    font-family: 'Roboto', sans-serif;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+}
+
+/* Logo */
+.footer-logo {
+    color: #fff;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+/* Text */
+.footer-col p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Headings */
+.footer-col h4 {
+    color: #fff;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+/* Links */
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: #fff;
+}
+
+/* Social Icons */
+.social-icons {
+    display: flex;
+    gap: 12px;
+}
+
+.social-icons a {
+    width: 36px;
+    height: 36px;
+    background: #3a3a3a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+
+.social-icons a:hover {
+    background: #ff6f61;
+}
+
+
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <!-- Logo -->
+    <div class="logo">
+        Fashion World
+    </div>
+
+    <!-- Menu -->
+    <ul class="nav-links">
+        <li><a href="Home.html">Home</a></li>
+        <li><a href="Categories.html">Categories</a></li>
+        <li><a href="About Us.html">About Us</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+    </ul>
+
+    <!-- Right Section -->
+    <div class="nav-right">
+        <a href="Cart.html"><i class="fa-solid fa-cart-shopping"></i></a>
+        <i class="fa-regular fa-user user-icon" onclick="openAuthModal()"></i>
+        <div class="auth-modal" id="authModal">
+            <div class="auth-container">
+                <span class="auth-close" onclick="closeAuthModal()">&times;</span>
+
+                <h1>Welcome to</h1>
+                <h3>Luxury Fashion World</h3>
+
+                <p class="auth-subtitle" id="authTitle">
+                    Please Enter Your Mobile Number
+                </p>
+
+                <div class="auth-input-group">
+                    <i class="fa-solid fa-phone" id="authIcon"></i>
+                    <span id="countryCode">+91</span>
+                    <input type="text" id="authInput" placeholder="Mobile number">
+                </div>
+
+                <a href="javascript:void(0)" class="auth-switch" onclick="switchToEmail()">
+                    Use E-Mail
+                </a>
+
+                <p class="auth-terms">
+                    This site is protected by reCAPTCHA and the Google
+                    <a href="#">Privacy Policy</a> and
+                    <a href="#">Terms of Service</a> apply.
+                    On Clicking Continue, I agree to
+                    <a href="#">Terms of Service</a> &
+                    <a href="#">Privacy Policy</a>
+                </p>
+
+                <button class="auth-btn">Continue</button>
+            </div>
+        </div>
+
+        <button class="login-btn" onclick="openLogin()">Login</button>
+        <div class="login-modal" id="loginModal">
+            <div class="login-box">
+
+                <!-- Close -->
+                <span class="close-btn" onclick="closeLogin()">&times;</span>
+
+                <h2>LOGIN</h2>
+                <p class="subtitle">How to I started lorem Ipsum dolor At?</p>
+
+                <div class="input-box">
+                    <i class="fa fa-user"></i>
+                    <input type="text" placeholder="Username">
+                </div>
+
+                <div class="input-box">
+                    <i class="fa fa-lock"></i>
+                    <input type="password" placeholder="Password">
+                </div>
+
+                <button class="login-submit">Login</button>
+
+                <div class="divider">
+                    <span>or continue with</span>
+                </div>
+
+               <button class="social google">
+                    <i class="fab fa-google"></i>
+                    Continue with Google
+                </button>
+
+                <button class="social apple">
+                    <i class="fab fa-apple"></i>
+                    Continue with Apple
+                </button>
+
+
+            </div>
+        </div>
+
+    </div>
+</nav>
+
+
+<!-- Top Filter -->
+<div class="top-filter">
+    <a href="Categories.html"><span data-filter="all">All</span></a> /
+    <a href="Modern.html"><span data-filter="modern">Modern</span></a> /
+    <a href="Traditional.html"><span data-filter="traditional">Traditional</span></a> /
+    <a href="Casual.html"><span class="active" data-filter="casual">Casual</span></a> /
+    <a href="Formal.html"><span data-filter="formal">Formals</span></a>
+</div>
+
+<div class="main-layout">
+
+    <!-- Sidebar -->
+     <aside class="sidebar">
+        <h4>categories</h4>
+        <ul id="categoryFilter">
+            <a href="Casual.html"><li data-category="all">All</li></a>
+            <a href="Casual Mens Wear.html"><li data-category="men">Men</li></a>
+            <a href="Casual Womens Wear.html"><li class="active" data-category="women">Women</li></a>
+            <a href="Casual Kids Wear.html"><li data-category="kids">Kids</li></a>
+        </ul>
+
+        <h4>Size</h4>
+        <div class="sizes">
+            <button>S</button><button>M</button>
+            <button>L</button><button>XL</button>
+            <button>XXL</button><button>XXXL</button>
+        </div>
+    </aside>
+
+    <!-- Products -->
+    <section class="products">
+
+        <div class="card kids casual">
+            <div class="img-box">
+                <img src="Images/Frame 2668.jpg" alt="product">
+
+                <!-- Hover content -->
+                <a href="casual womens.html"><button class="buy-btn">Buy Now</button></a>
+                <span class="wishlist">♥</span>
+            </div>
+            <h5>T-Shirt & Jean</h5>
+            <p>Casual wear</p>
+            <span>₹800</span>
+        </div>
+
+        <div class="card kids casual">
+            <div class="img-box">
+                <img src="Images/Frame 2668.jpg" alt="product">
+
+                <!-- Hover content -->
+                <a href="casual womens.html"><button class="buy-btn">Buy Now</button></a>
+                <span class="wishlist">♥</span>
+            </div>
+            <h5>T-Shirt & Jean</h5>
+            <p>Casual wear</p>
+            <span>₹800</span>
+        </div>
+
+        <!-- Kids -->
+        <div class="card kids casual">
+            <div class="img-box">
+                <img src="Images/Frame 2822.jpg" alt="product">
+
+                <!-- Hover content -->
+                <button class="buy-btn">Buy Now</button>
+                <span class="wishlist">♥</span>
+            </div>
+            <h5>T-Shirt & jean</h5>
+            <p>Casual wear</p>
+            <span>₹600</span>
+        </div>
+
+        <!-- Women -->
+        <div class="card women modern">
+            <div class="img-box">
+                <img src="Images/Frame 2824.jpg" alt="product">
+
+                <!-- Hover content -->
+                <button class="buy-btn">Buy Now</button>
+                <span class="wishlist">♥</span>
+            </div>
+            <h5>Kurti</h5>
+            <p>Festival Wear</p>
+            <span>₹500</span>
+        </div>
+
+        <div class="card women modern">
+            <div class="img-box">
+                <img src="Images/Frame 2823.jpg" alt="product">
+
+                <!-- Hover content -->
+                <button class="buy-btn">Buy Now</button>
+                <span class="wishlist">♥</span>
+            </div>
+            <h5>Kurti</h5>
+            <p>Festival Wear</p>
+            <span>₹500</span>
+        </div>
+
+        <div class="card women traditional">
+            <div class="img-box">
+                <img src="Images/Frame 2823.jpg" alt="product">
+
+                <!-- Hover content -->
+                <button class="buy-btn">Buy Now</button>
+                <span class="wishlist">♥</span>
+            </div>
+            <h5>Saree</h5>
+            <p>Traditional wear</p>
+            <span>₹2000</span>
+        </div>
+
+        <div class="card women formal">
+            <div class="img-box">
+                <img src="Images/Frame 2826.jpg" alt="product">
+
+                <!-- Hover content -->
+                <button class="buy-btn">Buy Now</button>
+                <span class="wishlist">♥</span>
+            </div>
+            <h5>Shoot</h5>
+            <p>Formal wear</p>
+            <span>₹1000</span>
+        </div>
+
+         <!-- Kids -->
+        
+        <div class="card kids casual">
+            <div class="img-box">
+                <img src="Images/Frame 2825.jpg" alt="product">
+
+                <!-- Hover content -->
+                <a href="T Shirt.html"><button class="buy-btn">Buy Now</button></a>
+                <span class="wishlist">♥</span>
+            </div>
+            <h5>T-Shirt & Jean</h5>
+            <p>Casual wear</p>
+            <span>₹800</span>
+        </div>
+
+        
+        <div class="card kids casual">
+            <div class="img-box">
+                <img src="Images/Frame 2825.jpg" alt="product">
+
+                <!-- Hover content -->
+                <button class="buy-btn">Buy Now</button>
+                <span class="wishlist">♥</span>
+            </div>
+            <h5>T-Shirt & Jean</h5>
+            <p>Casual wear</p>
+            <span>₹800</span>
+        </div>
+
+         <div class="card kids casual">
+            <div class="img-box">
+                <img src="Images/Frame 2826.jpg" alt="product">
+
+                <!-- Hover content -->
+                <a href="T Shirt.html"><button class="buy-btn">Buy Now</button></a>
+                <span class="wishlist">♥</span>
+            </div>
+            <h5>T-Shirt & Jean</h5>
+            <p>Casual wear</p>
+            <span>₹800</span>
+        </div>
+
+         <div class="card kids casual">
+            <div class="img-box">
+                <img src="Images/Frame 2824.jpg" alt="product">
+
+                <!-- Hover content -->
+                <a href="T Shirt.html"><button class="buy-btn">Buy Now</button></a>
+                <span class="wishlist">♥</span>
+            </div>
+            <h5>T-Shirt & Jean</h5>
+            <p>Casual wear</p>
+            <span>₹800</span>
+        </div>
+
+          
+        <div class="card kids casual">
+            <div class="img-box">
+                <img src="Images/Frame 2822.jpg" alt="product">
+
+                <!-- Hover content -->
+                <button class="buy-btn">Buy Now</button>
+                <span class="wishlist">♥</span>
+            </div>
+            <h5>T-Shirt & Jean</h5>
+            <p>Casual wear</p>
+            <span>₹800</span>
+        </div>
+
+      
+    </section>
+</div>
+<div class="back-btn-container">
+    <button class="back-btn" onclick="goBack()">← Back</button>
+</div>
+<footer class="footer">
+    <div class="footer-container">
+
+        <!-- Brand -->
+        <div class="footer-col">
+            <h3 class="footer-logo">LUXE.</h3>
+            <p>
+                Premium fashion for the modern connoisseur.
+                Elevate your style with our curated collections.
+            </p>
+
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+            </div>
+        </div>
+
+        <!-- Shop -->
+        <div class="footer-col">
+            <h4>Shop</h4>
+            <ul>
+                <li><a href="#">Women</a></li>
+                <li><a href="#">Men</a></li>
+                <li><a href="#">Accessories</a></li>
+                <li><a href="#">New Arrivals</a></li>
+                <li><a href="#">Sale</a></li>
+            </ul>
+        </div>
+
+        <!-- Help -->
+        <div class="footer-col">
+            <h4>Help</h4>
+            <ul>
+                <li><a href="#">Customer Service</a></li>
+                <li><a href="#">My Account</a></li>
+                <li><a href="#">Find a Store</a></li>
+                <li><a href="#">Shipping & Returns</a></li>
+                <li><a href="#">FAQ</a></li>
+            </ul>
+        </div>
+
+        <!-- About -->
+        <div class="footer-col">
+            <h4>About</h4>
+            <ul>
+                <li><a href="#">Our Story</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Corporate Responsibility</a></li>
+                <li><a href="#">Press</a></li>
+            </ul>
+        </div>
+
+    </div>
+</footer>
+<script>
+function openLogin() {
+    document.getElementById("loginModal").style.display = "flex";
+}
+
+function closeLogin() {
+    document.getElementById("loginModal").style.display = "none";
+}
+</script>
+<script>
+function openAuthModal() {
+    document.getElementById("authModal").style.display = "flex";
+}
+
+function closeAuthModal() {
+    document.getElementById("authModal").style.display = "none";
+}
+</script>
+<script>
+let isEmail = false;
+
+function switchToEmail() {
+    const input = document.getElementById("authInput");
+    const icon = document.getElementById("authIcon");
+    const code = document.getElementById("countryCode");
+    const title = document.getElementById("authTitle");
+    const switchText = document.querySelector(".auth-switch");
+
+    if (!isEmail) {
+        // Switch to Email
+        input.type = "email";
+        input.placeholder = "Email address";
+        icon.className = "fa-solid fa-envelope";
+        code.style.display = "none";
+        title.innerText = "Please Enter Your Email Address";
+        switchText.innerText = "Use Mobile Number";
+        isEmail = true;
+    } else {
+        // Switch back to Mobile
+        input.type = "text";
+        input.placeholder = "Mobile number";
+        icon.className = "fa-solid fa-phone";
+        code.style.display = "inline";
+        title.innerText = "Please Enter Your Mobile Number";
+        switchText.innerText = "Use E-Mail";
+        isEmail = false;
+    }
+}
+</script>
+<script>
+function goBack() {
+    window.history.back();
+}
+</script>
+</body>
+</html>
